@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Baby Reveal 🎉</title>
+
+<style>
+  body {
+    font-family: Arial;
+    text-align: center;
+    margin: 0;
+    background: linear-gradient(to right, #fff, #f0f0f0);
+  }
+
+  .container {
+    padding: 20px;
+  }
+
+  button {
+    padding: 12px 20px;
+    margin: 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background: #007bff;
+    color: white;
+  }
+
+  input {
+    padding: 10px;
+    margin: 10px;
+    width: 200px;
+  }
+
+  .hidden { display: none; }
+
+  #result {
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 20px;
+  }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <h1>🎯 Guess the Baby!</h1>
+
+  <!-- GAME SECTION -->
+  <div id="game">
+    <p>What do you think?</p>
+    <button onclick="guess('boy')">👶 Boy</button>
+    <button onclick="guess('girl')">👶 Girl</button>
+    <p id="gameMessage"></p>
+  </div>
+
+  <!-- PASSWORD SECTION -->
+  <div id="auth" class="hidden">
+    <h2>🔐 Parents Unlock</h2>
+
+    <input type="password" id="father" placeholder="Father Password" />
+    <br/>
+    <input type="password" id="mother" placeholder="Mother Password" />
+    <br/>
+
+    <button onclick="validate()">Reveal 🎉</button>
+    <p id="error" style="color:red;"></p>
+  </div>
+
+  <!-- RESULT -->
+  <div id="reveal" class="hidden">
+    <h1 id="result"></h1>
+  </div>
+
+</div>
+
+<script>
+  const REAL_GENDER = "girl"; // <-- change here
+
+  // PASSWORDS (simple version)
+  const FATHER_PASS = "dad123";
+  const MOTHER_PASS = "mom123";
+
+  function guess(choice) {
+    let msg = (choice === REAL_GENDER)
+      ? "Nice guess! 🎯"
+      : "Hmm… let's see 😏";
+
+    document.getElementById("gameMessage").innerText = msg;
+
+    setTimeout(() => {
+      document.getElementById("game").classList.add("hidden");
+      document.getElementById("auth").classList.remove("hidden");
+    }, 1500);
+  }
+
+  function validate() {
+    let f = document.getElementById("father").value;
+    let m = document.getElementById("mother").value;
+
+    if (f === FATHER_PASS && m === MOTHER_PASS) {
+
+      document.getElementById("auth").classList.add("hidden");
+      document.getElementById("reveal").classList.remove("hidden");
+
+      showReveal();
+
+    } else {
+      document.getElementById("error").innerText =
+        "Both parents must enter correct passwords!";
+    }
+  }
+
+  function showReveal() {
+    let result = document.getElementById("result");
+
+    if (REAL_GENDER === "boy") {
+      document.body.style.background = "#bde0ff";
+      result.innerText = "💙 It's a BOY!";
+    } else {
+      document.body.style.background = "#ffc0cb";
+      result.innerText = "💖 It's a GIRL!";
+    }
+  }
+</script>
+
+</body>
+</html>
